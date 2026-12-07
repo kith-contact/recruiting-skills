@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "skills": [
+    {
+      "name": "warm-follow-up",
+      "version": "0.1.0",
+      "path": "skills/warm-follow-up",
+      "summary": "Follow up with LinkedIn post engagers and profile viewers by hand, HeyReach or Crispy, with approval first",
+      "keywords": ["linkedin", "recruiting", "follow-up", "engagers", "heyreach", "crispy"]
+    }
+  ]
+}

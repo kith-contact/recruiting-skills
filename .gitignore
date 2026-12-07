@@ -1,0 +1,8 @@
+.env
+.env.*
+.warm-follow-up/
+people.json
+*.log
+__pycache__/
+*.pyc
+.DS_Store

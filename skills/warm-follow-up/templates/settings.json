@@ -1,0 +1,9 @@
+{
+  "my_profile_url": "",
+  "lookback_days": 7,
+  "recontact_days": 90,
+  "retention_days": 180,
+  "max_requests_per_collect": 40,
+  "daily_caps": {"invites": 10, "messages": 20, "heyreach_leads": 20},
+  "heyreach": {"list_id": null, "campaign_id": null, "sender_id": null}
+}
