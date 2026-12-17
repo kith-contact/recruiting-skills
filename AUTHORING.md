@@ -25,4 +25,6 @@ tests/                   # one test file per skill
    dry run by default.
 5. Examples use invented people and companies.
 6. Say what has and hasn't been tested.
-7. Run `python3 -m unittest discover -s tests` before you commit.
+7. A skill for Kith ATS also goes in `.claude-plugin/marketplace.json`, so it installs with the others. Use only
+   `name` and `description` in its front matter: the Claude app refuses most other keys.
+8. Run `python3 -m unittest discover -s tests` before you commit.

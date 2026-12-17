@@ -1,0 +1,20 @@
+{
+  "name": "recruiting-skills",
+  "owner": { "name": "Kith", "email": "hello@kith.contact" },
+  "metadata": { "description": "Skills for recruiting on Kith ATS", "version": "0.1.0" },
+  "plugins": [
+    {
+      "name": "kith-ats",
+      "description": "Email, LinkedIn and WhatsApp, job move alerts, interview calendar, and workarounds for your own ATS on Kith",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/email-candidates",
+        "./skills/linkedin-and-whatsapp",
+        "./skills/job-move-alerts",
+        "./skills/interview-calendar",
+        "./skills/kith-workarounds"
+      ]
+    }
+  ]
+}
