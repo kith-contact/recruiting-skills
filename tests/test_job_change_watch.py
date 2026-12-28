@@ -51,6 +51,21 @@ class Classify(unittest.TestCase):
         self.assertEqual(k, "moved")
         self.assertEqual(ev["to_company"], "Harbor Nine")
 
+    def test_title_already_naming_the_new_job_is_a_record_fix(self):
+        p = {"company": "Quillstack", "title": "GTM Engineering @ Harbor Nine | Clay builder"}
+        k, ev = self.kind(p, {"status": "no_change", "experiences": [
+            role("Harbor Nine", "Director, GTM Engineering", "Sep 2026"),
+            role("Quillstack", "GTM Advisor", "Feb 2025")]})
+        self.assertEqual(k, "record_fix")
+        self.assertEqual(ev["to_company"], "Harbor Nine")
+
+    def test_title_naming_the_job_when_old_role_ended_is_a_record_fix(self):
+        p = {"company": "Quillstack", "title": "VP Sales at Harbor Nine"}
+        k, _ = self.kind(p, {"experiences": [
+            role("Harbor Nine", "VP Sales", "Sep 2026"),
+            role("Quillstack", "Sales Director", "Feb 2022", end="Sep 2026")]})
+        self.assertEqual(k, "record_fix")
+
     def test_old_side_project_is_not_news(self):
         p = {"company": "Lanternly", "title": "Co-Founder"}
         k, _ = self.kind(p, {"status": "no_change", "experiences": [

@@ -26,7 +26,7 @@ DEFAULT_SETTINGS = {
     "max_people_per_run": 200,
 }
 RELATIONS = ("placed", "hiring_manager", "client", "candidate", "other")
-ALERT_KINDS = ("moved", "left", "new_role", "title_change", "not_found")
+ALERT_KINDS = ("moved", "left", "new_role", "title_change", "not_found", "record_fix")
 SIDE_TITLE = re.compile(
     r"\b(advis[oe]r|advisory|board|investor|angel|member|mentor|volunteer|fellow|ambassador)\b", re.I)
 MONTHS = {m: i for i, m in enumerate(
@@ -133,6 +133,15 @@ def parse_start(raw):
     return None
 
 
+def title_names(title, company):
+    """True when a headline style title already names the company, as in 'GTM Engineering @ Navan'."""
+    n = norm_company(company)
+    if not title or len(n) < 3:
+        return False
+    t = " " + re.sub(r"[^a-z0-9]+", " ", title.lower()) + " "
+    return f" {n} " in t
+
+
 def is_current(e):
     return bool(e.get("is_current")) or not e.get("end_date")
 
@@ -178,14 +187,26 @@ def classify(person, jc, on):
         top = next((e for e in exps if is_current(e)), exps[0])
         return "not_found", ev(top, "the company on record is not in their history: renamed, or the record is wrong")
 
+    def known(e):
+        # The recorded title already names this company, so the record knew about this job
+        # and only the company field is out of date. That is a record to fix, not a move.
+        return title_names(person.get("title"), e.get("company_name"))
+
     if not still_there:
         nxt = next((e for e in exps if is_current(e)), None)
+        if nxt and known(nxt):
+            return "record_fix", ev(nxt, "the record's title already names this job; only the company field is stale")
         if nxt:
             return "moved", ev(nxt, "the role at the recorded company has ended")
         return "left", {"basis": "the role at the recorded company has ended, no current role listed",
                         "ended": at_recorded[0].get("end_date")}
 
     main = still_there[0]
+    known_roles = [e for e in exps if is_current(e) and known(e)
+                   and not same_company(e.get("company_name"), person.get("company"))]
+    if known_roles and SIDE_TITLE.search(main.get("title") or ""):
+        return "record_fix", ev(known_roles[0], f"the record's title already names this job and the recorded company is a side role ('{main.get('title')}'); fix the company field")
+    elsewhere_new = [e for e in elsewhere_new if not known(e)]
     if elsewhere_new:
         if SIDE_TITLE.search(main.get("title") or ""):
             return "moved", ev(elsewhere_new[0], f"new main role; at the recorded company they are now '{main.get('title')}'")
@@ -350,6 +371,11 @@ def cmd_resolve(a):
             p["company"] = x["to_company"]
         if x.get("to_title"):
             p["title"] = x["to_title"]
+        save("people.json", people)
+    if a.state == "done" and a.update and x["kind"] == "record_fix":
+        p = people[x["person"]]
+        p.pop("domain", None)
+        p["company"] = x["to_company"]  # the title was right all along, so it stays
         save("people.json", people)
     save("alerts.json", alerts)
     print(f"Alert {a.alert_id}: {a.state}" + (" (watchlist updated)" if a.update else ""))

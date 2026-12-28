@@ -74,6 +74,11 @@ the desk, using the relation:
 `not_found` means the company on record never appears in their history. The record is wrong or
 the company was renamed. Ask the user which.
 
+`record_fix` means the record's title already names their current job (a headline like
+"GTM Engineering @ Navan") while the company field still holds an older or side role, such as an
+advisor seat. Nobody moved. Offer to fix the company field and draft nothing. Roles with advisor,
+board, investor or similar titles never count as someone's main job.
+
 For alerts worth a message, draft one or two short sentences that name the new role. No pitch in
 the first message. Use the user's own past messages for tone if they've shared any.
 
