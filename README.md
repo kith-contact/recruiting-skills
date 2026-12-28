@@ -13,6 +13,7 @@ Open the name for a short overview. Open Instructions for the steps your agent f
 | Skill | What your agent can do | Instructions |
 | --- | --- | --- |
 | [Warm follow-up](skills/warm-follow-up/README.md) | Collects the people who comment on, react to, or view the profile behind your LinkedIn posts, drafts a short first message for the ones worth it, and waits for your yes. Send by copy and paste, HeyReach, or Crispy. | [Instructions](skills/warm-follow-up/SKILL.md) |
+| [Job change watch](skills/job-change-watch/README.md) | Watches your placements, hiring managers and past candidates for job changes and promotions, tells you what each move means for your desk, and drafts a short note. Shows the price before every check. | [Instructions](skills/job-change-watch/SKILL.md) |
 
 More to come.
 
@@ -23,6 +24,7 @@ More to come.
 3. Say what you want in normal language:
    - "Install the warm follow-up skill and set it up for my desk."
    - "Draft follow-ups for everyone who engaged with my posts this week."
+   - "Check which of my hiring managers changed jobs this month."
 
 To install by hand for Claude Code, run this from a clone of this repository:
 
