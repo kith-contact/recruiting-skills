@@ -75,7 +75,7 @@ the desk, using the relation:
 the company was renamed. Ask the user which.
 
 `record_fix` means the record's title already names their current job (a headline like
-"GTM Engineering @ Navan") while the company field still holds an older or side role, such as an
+"GTM Engineering @ Harbor Nine") while the company field still holds an older or side role, such as an
 advisor seat. Nobody moved. Offer to fix the company field and draft nothing. Roles with advisor,
 board, investor or similar titles never count as someone's main job.
 

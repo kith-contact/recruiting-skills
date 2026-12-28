@@ -10,13 +10,13 @@ This skill keeps a list of the people you know, checks their work history on a s
 
 - **A watchlist from your ATS or a CSV**: placements, hiring managers, clients, past candidates. With [Kith](https://www.kith.contact) connected it fills itself from your placements and client contacts.
 - **A check you approve**: the count and the price first, a spending cap on every run, and nothing checked again until it's due (every 30 days by default).
-- **Moves the provider misses**: people often leave their old job listed after they move. The skill reads the whole work history, so a new director role elsewhere still counts as a move when the old company now lists them as an advisor.
+- **Advisor seats don't count**: people keep advisor, board and investor roles listed long after they've moved on. Those never count as someone's main job. If your record's title already names their current job ("GTM Engineering @ Harbor Nine") and only the company field is old, you get a record to fix instead of a fake move.
 - **Alerts that mean something to a recruiter**: a hiring manager who moved is a new account to win. A placement who left means a backfill to offer and guarantee dates to check. A promotion is a congratulations note and maybe a bigger team.
 - **Drafts only**: nothing is sent, and nothing is written to your ATS without your yes.
 
 ## What it costs
 
-Checks run through [Deepline](https://deepline.com)'s job change check, paid from your Deepline balance. On 28 Dec 2026 Deepline put it at $0.006 per person on average and $0.199 at most. Our own test on 20 people cost $0.27 and found 5 who had moved, 1 with a new role elsewhere and 5 promotions or new titles.
+Checks run through [Deepline](https://deepline.com)'s job change check, paid from your Deepline balance. On 28 Dec 2026 Deepline put it at $0.006 per person on average and $0.199 at most. Our own test on 20 people cost $0.27 and found 4 who had moved, 1 with a new role elsewhere, 5 promotions or new titles, and 1 record with an out of date company field.
 
 ## Quick start
 
@@ -38,7 +38,7 @@ The watchlist and alerts live in `~/.job-change-watch` on your machine, outside 
 
 ## Status
 
-Tested on 28 Dec 2026 against 20 real profiles (10 hiring managers and 10 candidates from one recruiting desk). The skill classified all 20 the way a person reading the profiles did, including one move the provider's status missed. The script's rules are covered by tests built on invented people. The Kith ATS write-back was run the same day: three hiring manager moves were filed as tasks in a live workspace.
+Tested on 28 Dec 2026 against 20 real profiles (10 hiring managers and 10 candidates from one recruiting desk). Our first version called one of them a move when the record's company field was simply out of date. The recruiter caught it, and the skill now treats that case as a record to fix. The script's rules are covered by tests built on invented people. The Kith ATS write-back was run the same day: three hiring manager moves were filed as tasks in a live workspace.
 
 ---
 

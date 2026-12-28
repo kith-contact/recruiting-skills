@@ -134,7 +134,7 @@ def parse_start(raw):
 
 
 def title_names(title, company):
-    """True when a headline style title already names the company, as in 'GTM Engineering @ Navan'."""
+    """True when a headline style title already names the company, as in 'GTM Engineering @ Harbor Nine'."""
     n = norm_company(company)
     if not title or len(n) < 3:
         return False
