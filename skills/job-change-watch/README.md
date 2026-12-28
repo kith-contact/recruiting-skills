@@ -38,7 +38,7 @@ The watchlist and alerts live in `~/.job-change-watch` on your machine, outside 
 
 ## Status
 
-Tested on 28 Dec 2026 against 20 real profiles (10 hiring managers and 10 candidates from one recruiting desk). The skill classified all 20 the way a person reading the profiles did, including one move the provider's status missed. The script's rules are covered by tests built on invented people. The Kith ATS write-back hasn't been run against a live workspace yet.
+Tested on 28 Dec 2026 against 20 real profiles (10 hiring managers and 10 candidates from one recruiting desk). The skill classified all 20 the way a person reading the profiles did, including one move the provider's status missed. The script's rules are covered by tests built on invented people. The Kith ATS write-back was run the same day: three hiring manager moves were filed as tasks in a live workspace.
 
 ---
 
